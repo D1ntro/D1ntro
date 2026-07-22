@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2 Месяца Вместе ❤️ Quest</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #0b0f19;
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Ambient Glowing Background Animation */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            animation: floatOrb 12s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: #e11d48;
+            top: -50px;
+            left: -50px;
+        }
+
+        .orb-2 {
+            width: 350px;
+            height: 350px;
+            background: #3b82f6;
+            bottom: -80px;
+            right: -80px;
+            animation-delay: -6s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 50px) scale(1.15); }
+        }
+
+        /* Phone Container & Glassmorphism */
+        .phone-container {
+            width: 100%;
+            max-width: 420px;
+            height: 92vh;
+            max-height: 850px;
+            background: rgba(23, 33, 43, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 28px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Telegram Header */
+        .tg-header {
+            background: rgba(36, 47, 61, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+            z-index: 10;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff7eb3, #ff758c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: white;
+            box-shadow: 0 2px 8px rgba(255,117,140,0.4);
+            transition: all 0.3s ease;
+        }
+
+        .avatar.avatar-plain {
+            background: linear-gradient(135deg, #475569, #334155);
+            box-shadow: none;
+            font-size: 15px;
+        }
+
+        .user-info h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #f8fafc;
+        }
+
+        .user-info p {
+            font-size: 12px;
+            color: #64748b;
+            transition: color 0.3s ease;
+        }
+
+        .status-typing {
+            color: #60a5fa !important;
+            font-style: italic;
+        }
+
+        .status-blocked {
+            color: #ef4444 !important;
+        }
+
+        /* Screen Wrapper */
+        .screen {
+            flex: 1;
+            display: none;
+            flex-direction: column;
+            padding: 16px;
+            overflow-y: auto;
+            position: relative;
+            opacity: 0;
+            transform: translateY(15px) scale(0.98);
+            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .screen.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Welcome Screen */
+        #screen-welcome {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: transparent;
+            padding: 30px 20px;
+        }
+
+        .heart-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(244, 63, 94, 0.4)); }
+            100% { transform: scale(1.18); filter: drop-shadow(0 0 20px rgba(244, 63, 94, 0.8)); }
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #f43f5e, #fb7185);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #94a3b8;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        /* Interactive Choice Buttons (Unified Style) */
+        .choice-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 10px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.85), rgba(190, 18, 60, 0.85));
+            color: white;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 13px 18px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.3);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(225, 29, 72, 0.5);
+            background: linear-gradient(135deg, rgba(225, 29, 72, 1), rgba(190, 18, 60, 1));
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, rgba(51, 65, 85, 0.8), rgba(30, 41, 59, 0.8));
+            color: #cbd5e1;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, rgba(71, 85, 105, 0.9), rgba(51, 65, 85, 0.9));
+            color: #fff;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Chat Bubbles */
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .msg {
+            max-width: 82%;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 14px;
+            line-height: 1.4;
+            position: relative;
+            animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            word-wrap: break-word;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .msg-in {
+            background-color: #242f3d;
+            color: #f1f5f9;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .msg-out {
+            background-color: #2b5278;
+            color: #f1f5f9;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .msg-deleted {
+            font-style: italic;
+            color: #94a3b8;
+            background-color: rgba(30, 41, 59, 0.7);
+            border: 1px dashed #475569;
+        }
+
+        .msg-time {
+            font-size: 10px;
+            color: rgba(255,255,255,0.4);
+            float: right;
+            margin-left: 8px;
+            margin-top: 4px;
+        }
+
+        /* Thought Box (POV Mind) */
+        .thought-box {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            border-left: 4px solid #3b82f6;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin: 10px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .thought-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #60a5fa;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .thought-text {
+            font-size: 13px;
+            color: #e2e8f0;
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        /* Interactive Input Bar Simulation */
+        .chat-input-bar {
+            background: rgba(36, 47, 61, 0.95);
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: auto;
+        }
+
+        .input-field {
+            flex: 1;
+            background: rgba(23, 33, 43, 0.8);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px;
+            padding: 8px 14px;
+            color: #f8fafc;
+            font-size: 13px;
+            outline: none;
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-placeholder {
+            color: #64748b;
+        }
+
+        .send-btn-sim {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #2b5278;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .send-btn-sim.active {
+            background: #e11d48;
+            transform: scale(1.05);
+        }
+
+        /* Black Screen Thoughts Scene */
+        #screen-darkness {
+            background-color: #000000;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .dark-thought {
+            font-size: 15px;
+            color: #e2e8f0;
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.8s ease;
+            margin-bottom: 16px;
+            font-weight: 300;
+            display: none;
+        }
+
+        .dark-thought.visible {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+        }
+
+        .dark-thought span {
+            color: #f43f5e;
+            font-weight: 600;
+        }
+
+        /* Narrative Blocks */
+        .narrative-block {
+            background: rgba(255,255,255,0.03);
+            border-left: 3px solid #fb7185;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #e2e8f0;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .narrative-block b {
+            color: #fda4af;
+        }
+
+        .chapter-tag {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .chapter-tag span {
+            font-size: 11px;
+            background: rgba(36, 47, 61, 0.8);
+            padding: 4px 12px;
+            border-radius: 12px;
+            color: #94a3b8;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .memory-photo {
+            width: 100%;
+            border-radius: 14px;
+            margin: 6px 0 10px 0;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            display: block;
+        }
+
+        .photo-caption {
+            font-size: 11px;
+            color: #64748b;
+            text-align: center;
+            margin-top: -6px;
+            margin-bottom: 14px;
+        }
+
+        /* Coupons Section */
+        .coupons-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 10px 0;
+            width: 100%;
+        }
+
+        .coupon-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.7));
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coupon-card:hover {
+            transform: scale(1.02);
+            border-color: rgba(244, 63, 94, 0.8);
+        }
+
+        .coupon-card.unlocked {
+            background: linear-gradient(135deg, #be123c, #881337);
+            border-color: #fb7185;
+            box-shadow: 0 4px 15px rgba(251, 113, 133, 0.4);
+        }
+
+        .coupon-icon {
+            font-size: 26px;
+        }
+
+        .coupon-info h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .coupon-info p {
+            font-size: 11px;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+
+        .coupon-badge {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            font-size: 10px;
+            background: rgba(255,255,255,0.15);
+            padding: 2px 8px;
+            border-radius: 10px;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        /* Floating Hearts Container */
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 99;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -30px;
+            animation: floatUp 3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            opacity: 0.9;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 1; }
+            50% { transform: translateY(-350px) rotate(180deg) scale(1.2); opacity: 0.8; }
+            100% { transform: translateY(-750px) rotate(360deg) scale(0.6); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="ambient-bg">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+</div>
+
+<div class="phone-container">
+    <div class="hearts-container" id="hearts-bg"></div>
+
+    <!-- Telegram Header -->
+    <div class="tg-header">
+        <div class="avatar" id="header-avatar">Р</div>
+        <div class="user-info">
+            <h2 id="header-name">Ритуля ❤️</h2>
+            <p id="header-status">была недавно</p>
+        </div>
+    </div>
+
+    <!-- SCREEN 0: WELCOME -->
+    <div class="screen active" id="screen-welcome">
+        <div class="heart-icon">💖</div>
+        <h1 class="title">2 Месяца Вместе</h1>
+        <p class="subtitle">Интерактивный квест-воспоминание от моего лица.<br>Проживи самые важные моменты нашей истории так, как видел их я!</p>
+        <button class="btn" onclick="goToScreen('screen-ch1-1')">Начать историю ✨</button>
+    </div>
+
+    <!-- SCREEN 1: CH1 - DELETED MESSAGE -->
+    <div class="screen" id="screen-ch1-1">
+        <div class="chat-area">
+            <div class="msg msg-in msg-deleted">
+                🚫 Сообщение удалено
+                <span class="msg-time">20:15</span>
+            </div>
+        </div>
+
+        <div class="thought-box">
+            <div class="thought-title">🧠 Мои мысли:</div>
+            <div class="thought-text">Хм, она удалила сообщение... Интересно, что там было? Стоит спросить прямо или попытаться заблокировать этот неловкий момент?</div>
+        </div>
+
+        <div class="chat-input-bar">
+            <div class="input-field" id="input-ch1-1"><span class="input-placeholder">Выберите вариант ответа...</span></div>
+            <div class="send-btn-sim" id="send-ch1-1">➤</div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="typeAndSend('screen-ch1-1', '?', () => chooseCh1('correct'))">Спросить: «?»</button>
+            <button class="btn btn-secondary" onclick="typeAndSend('screen-ch1-1', 'Заблокировать?', () => chooseCh1('own'))">Заблокировать диалог</button>
+            <button class="btn btn-secondary" onclick="typeAndSend('screen-ch1-1', '...', () => chooseCh1('ignore'))">Проигнорировать</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 1c: CH1 - OWN MESSAGE OUTCOME -->
+    <div class="screen" id="screen-ch1-1-fail2">
+        <div class="chapter-tag"><span>Альтернативный вариант</span></div>
+
+        <div class="chat-area">
+            <div class="msg msg-out">
+                Заблокировать?
+                <span class="msg-time">20:16</span>
+            </div>
+            <div class="msg msg-in">
+                Чего? Какая заблокирована? Ты о чем вообще, про сообщение спросить не хочешь?
+                <span class="msg-time">20:18</span>
+            </div>
+        </div>
+
+        <div class="narrative-block">
+            Переписка оказалась заблокирована для нормального диалога из-за странной попытки сменить тему. Вышло неловко — ведь мог просто спросить прямо.
+        </div>
+
+        <div class="thought-box">
+            <div class="thought-title">🧠 Мои мысли:</div>
+            <div class="thought-text">Мда, полная блокировка общения на ровном месте. Наберусь-ка я смелости и сделаю всё нормально.</div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="goToScreen('screen-ch1-1')">Вернуться и спросить нормально</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 1b: CH1 - IGNORE OUTCOME -->
+    <div class="screen" id="screen-ch1-1-fail">
+        <div class="chapter-tag"><span>Альтернативный вариант</span></div>
+
+        <div class="narrative-block">
+            Я решил ничего не писать. Прошёл час, вечер угас, и в переписке повисла звенящая тишина.
+        </div>
+
+        <div class="narrative-block">
+            Мысль о том, что же там было, крутилась в голове еще долго. Показная невозмутимость чуть не лишила меня самого главного.
+        </div>
+
+        <div class="thought-box">
+            <div class="thought-title">🧠 Мои мысли:</div>
+            <div class="thought-text">Нет, так дело не пойдет. Нужно узнать!</div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="goToScreen('screen-ch1-1')">Переиграть и спросить</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: CH1 - RITA REPLIES -->
+    <div class="screen" id="screen-ch1-2">
+        <div class="chat-area">
+            <div class="msg msg-in msg-deleted">
+                🚫 Сообщение удалено
+                <span class="msg-time">20:15</span>
+            </div>
+            <div class="msg msg-out">
+                ?
+                <span class="msg-time">20:16</span>
+            </div>
+            <div class="msg msg-in">
+                Спросить хотела
+                <span class="msg-time">20:16</span>
+            </div>
+        </div>
+
+        <div class="thought-box">
+            <div class="thought-title">🧠 Мои мысли:</div>
+            <div class="thought-text">Ага! Всё-таки хотела что-то узнать. Что ответить, чтобы продолжить диалог?</div>
+        </div>
+
+        <div class="chat-input-bar">
+            <div class="input-field" id="input-ch1-2"><span class="input-placeholder">Выберите вариант ответа...</span></div>
+            <div class="send-btn-sim" id="send-ch1-2">➤</div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="typeAndSend('screen-ch1-2', 'А, понятно', () => goToScreen('screen-ch1-3'))">«А, понятно»</button>
+            <button class="btn btn-secondary" onclick="typeAndSend('screen-ch1-2', 'Спрашивай)', () => goToScreen('screen-ch1-3'))">«Спрашивай)»</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: CH1 - START TALKING -->
+    <div class="screen" id="screen-ch1-3">
+        <div class="chat-area">
+            <div class="msg msg-in">
+                Спросить хотела
+                <span class="msg-time">20:16</span>
+            </div>
+            <div class="msg msg-out">
+                А, понятно
+                <span class="msg-time">20:16</span>
+            </div>
+            <div class="msg msg-in">
+                Не хочешь попробовать начать общение?
+                <span class="msg-time">20:17</span>
+            </div>
+        </div>
+
+        <div class="thought-box">
+            <div class="thought-title">🧠 Мои мысли:</div>
+            <div class="thought-text">Вот он, поворотный момент! Сердце ёкнуло. Что я тогда ответил?</div>
+        </div>
+
+        <div class="chat-input-bar">
+            <div class="input-field" id="input-ch1-3"><span class="input-placeholder">Выберите ответ...</span></div>
+            <div class="send-btn-sim" id="send-ch1-3">➤</div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="typeAndSend('screen-ch1-3', 'Только за! 🔥', () => chooseCh3('correct'))">Только за! 🔥</button>
+            <button class="btn btn-secondary" onclick="typeAndSend('screen-ch1-3', 'Не ищу знакомств 😅', () => chooseCh3('wrong1'))">Не ищу знакомств 😅</button>
+            <button class="btn btn-secondary" onclick="typeAndSend('screen-ch1-3', 'Можно подумать?', () => chooseCh3('wrong3'))">Можно подумать?</button>
+            <button class="btn btn-secondary" onclick="typeAndSend('screen-ch1-3', 'Нет', () => chooseCh3('wrong2'))">Отказать ❌</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 3d: WRONG OUTCOME - STALLING -->
+    <div class="screen" id="screen-ch1-3-fail3">
+        <div class="chapter-tag"><span>Альтернативный вариант</span></div>
+
+        <div class="chat-area">
+            <div class="msg msg-out">
+                Можно подумать?
+                <span class="msg-time">20:18</span>
+            </div>
+            <div class="msg msg-in">
+                ну думай, я жду
+                <span class="msg-time">20:19</span>
+            </div>
+        </div>
+
+        <div class="narrative-block">
+            Она честно ждала. Час, два... А я так и не решился написать в тот вечер. На утро было ужасно стыдно за сомнения.
+        </div>
+
+        <div class="thought-box">
+            <div class="thought-title">🧠 Мои мысли:</div>
+            <div class="thought-text">Сомневаться в таком решении было ошибкой. Нужно действовать решительнее!</div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="goToScreen('screen-ch1-3')">Ответить уверенно</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 3b: WRONG OUTCOME - NOT LOOKING -->
+    <div class="screen" id="screen-ch1-3-fail1">
+        <div class="chapter-tag"><span>Альтернативный вариант</span></div>
+
+        <div class="chat-area">
+            <div class="msg msg-out">
+                Не ищу знакомств 😅
+                <span class="msg-time">20:18</span>
+            </div>
+            <div class="msg msg-in">
+                а, ну и ладно, обойдусь
+                <span class="msg-time">20:19</span>
+            </div>
+        </div>
+
+        <div class="narrative-block">
+            Экран потух. Я пролежал полночи, ругая себя за излишнюю осторожность.
+        </div>
+
+        <div class="thought-box">
+            <div class="thought-title">🧠 Мои мысли:</div>
+            <div class="thought-text">Это был худший ответ из возможных. Исправляем!</div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="goToScreen('screen-ch1-3')">Дать себе второй шанс</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 3c: WRONG OUTCOME - RUDE -->
+    <div class="screen" id="screen-ch1-3-fail2">
+        <div class="chapter-tag"><span>Альтернативный вариант</span></div>
+
+        <div class="chat-area">
+            <div class="msg msg-out">
+                Нет
+                <span class="msg-time">20:18</span>
+            </div>
+        </div>
+
+        <div class="narrative-block">
+            Чат мгновенно опустел. А диалог был заблокирован...
+        </div>
+
+        <div class="thought-box">
+            <div class="thought-title">🧠 Мои мысли:</div>
+            <div class="thought-text">Ужасный выбор. Хорошо, что в реальности я ответил совсем иначе!</div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="goToScreen('screen-ch1-3')">Вернуться назад</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 4: CH2 - DEEP NIGHT TALK -->
+    <div class="screen" id="screen-ch2">
+        <div class="chapter-tag"><span>Глава 2: Тот самый ночной разговор</span></div>
+
+        <div class="chat-area">
+            <div class="msg msg-out">
+                Ну смотри мы оба друг о друге особо ничего не знаем
+                <span class="msg-time">21:34</span>
+            </div>
+            <div class="msg msg-in">
+                ну ты обо мне больше
+                <span class="msg-time">21:34</span>
+            </div>
+            <div class="msg msg-out">
+                Ну кто знает
+                <span class="msg-time">21:34</span>
+            </div>
+            <div class="msg msg-in">
+                ты так пишешт как будто ты не хочешь
+                <span class="msg-time">21:34</span>
+            </div>
+            <div class="msg msg-out">
+                Смотри главное что бы когда мы вступили в отношения мы понимали что мы не настолько прекрасны что у нас есть минусы. Не надо смотреть через розовые очки понимаешь?
+                <span class="msg-time">21:35</span>
+            </div>
+            <div class="msg msg-in">
+                хаха я в это уже играла, у всех они есть ❤️
+                <span class="msg-time">21:36</span>
+            </div>
+            <div class="msg msg-out">
+                Ну слушай, ты мне считай понравилась ещё с нашего знакомства... Не незнаю как сказать, но не желаешь ли ты вступить в отношения со мной?
+                <span class="msg-time">21:38</span>
+            </div>
+            <div class="msg msg-in">
+                слушай... а ты не против вживую? думаю ответ очевиден, но просто баля, никогда не былл, аж живот болит 🙈
+                <span class="msg-time">21:38</span>
+            </div>
+            <div class="msg msg-out">
+                Все бывает в первый раз. У меня тоже
+                <span class="msg-time">21:38</span>
+            </div>
+            <div class="msg msg-in">
+                ну так... не против? завтра утром
+                <span class="msg-time">21:39</span>
+            </div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="startDarknessScene()">Наступила ночь... 🌙</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 5: BLACK SCREEN THOUGHTS -->
+    <div class="screen" id="screen-darkness">
+        <div id="dark-text-1" class="dark-thought">После слов <span>«завтра утром»</span> я выключил телефон...</div>
+        <div id="dark-text-2" class="dark-thought">В комнате была полная темнота, а в голове — настоящий ураган мыслей.</div>
+        <div id="dark-text-3" class="dark-thought">«А точно всё будет хорошо?.. Вдруг я скажу что-то глупое?»</div>
+        <div id="dark-text-4" class="dark-thought">Завтра наша первая прогулка, пробежка, первое свидание... Рядом с ней.</div>
+        <div id="dark-text-5" class="dark-thought">Руки немного дрожали от волнения, но я точно знал одно — <span>я ждал этого утра как никогда в жизни.</span></div>
+        <div id="dark-text-6" class="dark-thought">Я прокручивал в голове весь наш разговор заново, слово за словом.</div>
+        <div id="dark-text-7" class="dark-thought">«А вдруг вживую будет неловко?» — мысли метались одна за другой.</div>
+        <div id="dark-text-8" class="dark-thought">Но где-то глубже сидело простое, тёплое чувство: <span>что бы ни случилось завтра — оно того стоит.</span></div>
+        <div id="dark-text-9" class="dark-thought">С этим тёплым чувством в груди я и заснул.</div>
+
+        <div class="choice-container" style="width: 100%;">
+            <button id="dark-next-btn" class="btn" style="display: none; margin-top: 20px;" onclick="goToScreen('screen-ch3')">Наступило утро нашей первой встречи ✨</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 7: CH3 - FIRST MEETING (24 MAY, MORNING) -->
+    <div class="screen" id="screen-ch3">
+        <div class="chapter-tag"><span>Глава 3: Наша первая встреча · 24 мая, утро</span></div>
+
+        <div class="narrative-block">
+            Встали реально рано, часов в 5 — у меня будильник от твоих сообщений сработал раньше своего. Договорились на пол седьмого.
+        </div>
+
+        <div class="narrative-block">
+            Я пришёл первый, минут через 5 ты тоже вышла. Сначала побегали немного, просто размяться, было ещё прохладно и птицы орали как ненормальные.
+        </div>
+
+        <div class="narrative-block">
+            Потом дошли до парка, сели на качели — и тут ты такая самсу мне протягиваешь, ту самую, что ещё вчера для меня отложила.
+        </div>
+
+        <div class="chat-area">
+            <div class="msg msg-in">
+                самса стрёмная, но я тебе самую красивую выбрала
+                <span class="msg-time">00:02</span>
+            </div>
+        </div>
+
+        <div class="narrative-block">
+            Она реально суховатая была, если честно. Но мне поебать, вкусной показалась просто потому что от тебя.
+        </div>
+
+        <div class="thought-box">
+            <div class="thought-title">🧠 Мои мысли:</div>
+            <div class="thought-text">Сидел на этих качелях и думал — бля, вот это я влип. И оно того стоило.</div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="goToScreen('screen-ch3-mesto')">Дальше ❤️</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 7b: OUR SPOT (MOSTIK) -->
+    <div class="screen" id="screen-ch3-mesto">
+        <div class="chapter-tag"><span>Глава 4: Как мостик стал нашим местом</span></div>
+
+        <div class="narrative-block">
+            После этого мы вообще часто гулять начали — обычно за линию, за жд. Там мостик через рельсы, и как-то само так вышло, что стали туда постоянно ходить.
+        </div>
+
+        <div class="narrative-block">
+            Просто сидели там, иногда вообще молча. Не помню уже сколько раз мы там были, но это стало прям нашим местом — каждый раз одно и то же, и каждый раз норм.
+        </div>
+
+        <div class="thought-box">
+            <div class="thought-title">🧠 Мои мысли:</div>
+            <div class="thought-text">Странно, что обычный мостик через рельсы стал местом, о котором я теперь думаю с теплом.</div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="goToScreen('screen-ch4')">Дальше ❤️</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 8: CH4 - WHEN SHE WAS SICK (27 MAY) -->
+    <div class="screen" id="screen-ch4">
+        <div class="chapter-tag"><span>Глава 5: Когда ты заболела · 27 мая</span></div>
+
+        <div class="narrative-block">
+            27 мая ты написала, что голова болит и темпа поднялась. Родители уехали, ты одна дома оказалась, считай на карантине — и позвала меня к себе.
+        </div>
+
+        <div class="narrative-block">
+            Я пришёл, но подъезд твой найти не мог, ходил кругами как дебил, пока ты сама не вышла встретить. Всю дорогу туда думал — а вдруг я покажусь тебе чересчур странным.
+        </div>
+
+        <div class="narrative-block">
+            Зашли к тебе в комнату, у тебя реально была температура. Я просто обнял тебя, посидел рядом, и домой пошёл. Но это было уже не то же самое «домой» — что-то во мне поменялось.
+        </div>
+
+        <div class="thought-box">
+            <div class="thought-title">🧠 Мои мысли:</div>
+            <div class="thought-text">Тогда понял — дело не в прогулках и красивых местах. Дело в том, что даже просто сидеть рядом, пока ты болеешь — уже счастье.</div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="goToScreen('screen-ch5')">Дальше ❤️</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 9: CH5 - FIREWORKS AND THE STRANGER -->
+    <div class="screen" id="screen-ch5">
+        <div class="chapter-tag"><span>Глава 6: Фейерверк и один странный мужик</span></div>
+
+        <div class="narrative-block">
+            В один из вечеров опять пошли за линию, и там прям случайно фейерверк увидели — никто не ждал, просто повезло оказаться в нужном месте. Стояли, смотрели молча.
+        </div>
+
+        <div class="narrative-block">
+            А потом я рыгнул, не сдержался. Мимо как раз мужик проходил — и совершенно серьёзно пожелал мне приятного аппетита. Мы потом ещё долго с этого ржали.
+        </div>
+
+        <div class="thought-box">
+            <div class="thought-title">🧠 Мои мысли:</div>
+            <div class="thought-text">Бывает же так, что даже такая хуйня в память врезается — но по-хорошему.</div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="goToScreen('screen-ch6')">Дальше ❤️</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 10: CH6 - KISS ON THE CHEEK -->
+    <div class="screen" id="screen-ch6">
+        <div class="chapter-tag"><span>Глава 7: Первый — совсем невинный — поцелуй</span></div>
+
+        <div class="narrative-block">
+            Часто стояли у тебя во дворе, у Озона, разговаривали допоздна — расходиться не хотелось.
+        </div>
+
+        <div class="narrative-block">
+            И вот один раз ты чмокнула меня в щёку, вообще неожиданно. Я аж чуть не завалился прямо там же.
+        </div>
+
+        <div class="thought-box">
+            <div class="thought-title">🧠 Мои мысли:</div>
+            <div class="thought-text">Всю дорогу домой шёл довольный как дурак, ничего конкретного не думал — просто тепло было.</div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="goToScreen('screen-ch7')">Дальше ❤️</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 11: CH7 - FIRST REAL KISS -->
+    <div class="screen" id="screen-ch7">
+        <div class="chapter-tag"><span>Глава 8: Тот самый первый поцелуй</span></div>
+
+        <div class="narrative-block">
+            А по-настоящему в первый раз поцеловались в тёмном дворе, между двух двухэтажек. Просто шли, и я тебя остановил.
+        </div>
+
+        <div class="narrative-block">
+            Без разговоров, без подготовки — просто взял и поцеловал. Сердце тогда колотилось знатно, чего уж скрывать.
+        </div>
+
+        <div class="thought-box">
+            <div class="thought-title">🧠 Мои мысли:</div>
+            <div class="thought-text">Знаю, звучит как из фильма, но именно так всё и было. И я не жалею ни секунды.</div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="goToScreen('screen-ch8')">Дальше ❤️</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 12: CH8 - CHAT HIGHLIGHTS -->
+    <div class="screen" id="screen-ch8">
+        <div class="chapter-tag"><span>Глава 9: Немного из переписки</span></div>
+
+        <div class="narrative-block">
+            Пролистал нашу переписку за эти 2 месяца — там реально дохуя моментов. Вот пара любимых.
+        </div>
+
+        <div class="chat-area">
+            <div class="msg msg-in">
+                я люблю только сладкие
+                <span class="msg-time">09:38</span>
+            </div>
+            <div class="msg msg-in">
+                я обожаю тактильность
+                <span class="msg-time">21:50</span>
+            </div>
+        </div>
+
+        <div class="narrative-block">
+            Кинул тебе как-то 15 звёзд в телеге просто так. Реакция была вот такая:
+        </div>
+
+        <div class="chat-area">
+            <div class="msg msg-in">
+                КАППЕЕЦЕЦЕ СПАСИБО БОЛЬШОЕ ЛЮЛЮЮЮЮ
+                <span class="msg-time">05:30</span>
+            </div>
+            <div class="msg msg-out">
+                два чела один на свободе второй за решеткой мем
+                <span class="msg-time">22:29</span>
+            </div>
+        </div>
+
+        <div class="thought-box">
+            <div class="thought-title">🧠 Мои мысли:</div>
+            <div class="thought-text">Смешно листать это всё сейчас, и до сих пор дохуя тепло на душе.</div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="goToScreen('screen-finale')">Перечитать всё с начала ещё раз ❤️</button>
+            <button class="btn btn-secondary" onclick="goToScreen('screen-ch8-fail1')">Пролистать не читая</button>
+            <button class="btn btn-secondary" onclick="goToScreen('screen-ch8-fail2')">Удалить самые милые</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 12b: CH8 WRONG - SKIP -->
+    <div class="screen" id="screen-ch8-fail1">
+        <div class="chapter-tag"><span>Альтернативный вариант</span></div>
+
+        <div class="narrative-block">
+            Пролистал не глядя. Через неделю опять полез что-то искать — и понял, что зря проскроллил, там же самое ценное было.
+        </div>
+
+        <div class="thought-box">
+            <div class="thought-title">🧠 Мои мысли:</div>
+            <div class="thought-text">Такое читать быстро не получится, да и не надо.</div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="goToScreen('screen-ch8')">Ладно, гляну ещё раз</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 12c: CH8 WRONG - DELETE -->
+    <div class="screen" id="screen-ch8-fail2">
+        <div class="chapter-tag"><span>Альтернативный вариант</span></div>
+
+        <div class="narrative-block">
+            Стёр пару сообщений сгоряча, показалось, что слишком приторно. Потом пожалел — искал их и не нашёл.
+        </div>
+
+        <div class="thought-box">
+            <div class="thought-title">🧠 Мои мысли:</div>
+            <div class="thought-text">Дурацкое решение, такое стирать точно не стоило.</div>
+        </div>
+
+        <div class="choice-container">
+            <button class="btn" onclick="goToScreen('screen-ch8')">Не буду больше удалять</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 6: FINALE & COUPONS -->
+    <div class="screen" id="screen-finale">
+        <div style="text-align: center; padding: 10px 0;">
+            <div style="font-size: 40px; margin-bottom: 8px;">🎉</div>
+            <h2 class="title" style="font-size: 22px;">2 месяца счастья!</h2>
+            <p class="subtitle" style="font-size: 13px; margin-bottom: 12px;">За это время мы прошли через сотни сообщений, переживаний и искренне тёплых моментов. Спасибо тебе за каждую секунду!</p>
+        </div>
+
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAFDAecDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDnPAHj+48K6HJYRaD4f1FJLhpjJqFoZZASqjAO4cfLnHqTXTn4yXrAZ8I+DT3/AOQa3/xfufzrzLRVzZ/8DNaIQntXdToU5RTcUcdSTUmd2Pi7c4wvg3wWO2P7NP8A8X70/D4XDeNGY28H+DSndf7NOPy31wipilEfpV/VqX8qJ5mdsPio24N/xR4HyOh/svkY/4HUjfFidyS/gzwWxxjJ0w9P++64cIeeDT1Umn9WpfyoOdndD4u3e0qPCPg7awAI/s44OOn8dKPi5d7WX/hEfB2G+8P7OOD9fnrhwnNOCe1L6tS/lQudnbH4rTuoRvB/g0qMnadNOP/Q6evxYuRnHhHwcMj/oHHn/AMfriBHnsKeI+aPq1L+VBzs7T/hacosOHPg/waXHO7+zTn899OX4oyqBjwf4OHbjTT/8AF1xax96kEdH1al/Kg5mdsvxTuOT/AMIn4RGRtP8AxLzyPT7/AEqRPiRNtwvhHwgF44GnenT+KuKSPnpWnZ2/nMFx1qHQpL7KGpNnRN8R5cknwh4QJOCT/Z3XH/Aqa3xLl3MT4R8IZbqf7O6/+PVHJ4VuBbecIiU7NisG6s2hcgrUxp0ZfZRclKO5vp8SDGoRfB3g5VHQDTcAf+PfWlf4lSvux4T8JoxYMWXT8Ekf8C9q5RoqbsrT6tRf2UZ8zOrPxGlMZjPhfwrsPVfsBwfw3UwfEDDBx4S8Jhl6H+zuR/49XMbMUoSl9Uo/yoOeR1DfEFnzu8KeFGzjOdPzn/x6pU+JdzGpVPDfhlAeroWyIH/oVcntpQnrR9Uo/yoPaSOnPxBZ/vrtuJm/8Alh1ff/31XN0pTp1f1Sl/Kg55dzo/iLcQWum6ZayOizXkztEhPIVVXf8A99Mv/jtfNfiCbdcSHsD1r0f4keIbTTPiL4dnuW+Ww02e7ljZtv3mjVfbkRkYrzbW9s+ntNCA8MqBlZTkEEbgR+dfQU6Ps4+zXyPJnUvVuzF+CviXTvCPi+8v8AVJvJtZdPlgV9pbLl4mAwOv3DXp8nxL0Fm48SeFv++X/xr5n8pT1FTLCo/h/+vXZ7KLPOlq7ns3xL8e6PqXgi+s7PxD4eS5cptD7+cSIc8Ke2aK8s1iP/iWy8DjH/oQorw8fT5asYp9GfQZbW56bdtmf/9k=" class="memory-photo" alt="Наши воспоминания">
+        <p class="photo-caption">24 мая · Наша первая встреча ❤️</p>
+
+        <h3 style="font-size: 14px; color: #f43f5e; margin-bottom: 8px;">🎁 Твои эксклюзивные купоны:</h3>
+        <p style="font-size: 11px; color: #94a3b8; margin-bottom: 10px;">(Нажми на купон, чтобы активировать его!)</p>
+
+        <div class="coupons-grid">
+            <div class="coupon-card" onclick="toggleCoupon(this)">
+                <div class="coupon-icon">🍰</div>
+                <div class="coupon-info">
+                    <h4>Купон на вкусняшку</h4>
+                    <p>Любая вкусняшка по первому требованию</p>
+                </div>
+                <div class="coupon-badge">Нажми</div>
+            </div>
+
+            <div class="coupon-card" onclick="toggleCoupon(this)">
+                <div class="coupon-icon">🎬</div>
+                <div class="coupon-info">
+                    <h4>Уютный киновечер</h4>
+                    <p>Просмотр любого фильма или сериала на твой выбор</p>
+                </div>
+                <div class="coupon-badge">Нажми</div>
+            </div>
+
+            <div class="coupon-card" onclick="toggleCoupon(this)">
+                <div class="coupon-icon">🚶‍♂️</div>
+                <div class="coupon-info">
+                    <h4>Идеальная прогулка</h4>
+                    <p>Идем гулять в любое место, куда ты захочешь</p>
+                </div>
+                <div class="coupon-badge">Нажми</div>
+            </div>
+
+            <div class="coupon-card" onclick="toggleCoupon(this)">
+                <div class="coupon-icon">✨</div>
+                <div class="coupon-info">
+                    <h4>Отмена обидки</h4>
+                    <p>Стирает любой мелкий косяк или вредность</p>
+                </div>
+                <div class="coupon-badge">Нажми</div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 15px; padding-bottom: 10px;">
+            <p style="font-size: 13px; color: #f43f5e; font-weight: 600;">С 2 месяцами нас, Ритуля! ❤️</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const headerStages = {
+        phone: {
+            screens: ['screen-ch1-1', 'screen-ch1-1-fail', 'screen-ch1-1-fail2', 'screen-ch1-2'],
+            name: '+7 708 194 8125',
+            status: 'неизвестный номер',
+            avatarText: '?',
+            plain: true
+        },
+        school: {
+            screens: ['screen-ch1-3', 'screen-ch1-3-fail1', 'screen-ch1-3-fail2', 'screen-ch1-3-fail3', 'screen-ch2'],
+            name: 'Рита (со школы)',
+            status: 'в сети',
+            avatarText: 'Р',
+            plain: true
+        },
+        default: {
+            name: 'Ритуля ❤️',
+            status: 'была недавно',
+            avatarText: 'Р',
+            plain: false
+        }
+    };
+
+    function updateHeader(screenId) {
+        let stage = headerStages.default;
+        if (headerStages.phone.screens.includes(screenId)) stage = headerStages.phone;
+        else if (headerStages.school.screens.includes(screenId)) stage = headerStages.school;
+
+        document.getElementById('header-name').innerText = stage.name;
+        const statusEl = document.getElementById('header-status');
+        statusEl.innerText = stage.status;
+        statusEl.className = '';
+
+        const avatar = document.getElementById('header-avatar');
+        avatar.innerText = stage.avatarText;
+        avatar.classList.toggle('avatar-plain', stage.plain);
+    }
+
+    function goToScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        const target = document.getElementById(screenId);
+        if (target) {
+            target.classList.add('active');
+        }
+        updateHeader(screenId);
+        spawnHearts(3);
+    }
+
+    // Typing and Sending Simulator
+    function typeAndSend(screenId, text, callback) {
+        const inputField = document.getElementById('input-' + screenId.replace('screen-', ''));
+        const sendBtn = document.getElementById('send-' + screenId.replace('screen-', ''));
+        
+        if (!inputField || !sendBtn) {
+            callback();
+            return;
+        }
+
+        const buttons = document.querySelectorAll('#' + screenId + ' .btn');
+        buttons.forEach(b => b.style.pointerEvents = 'none');
+
+        inputField.innerHTML = '';
+        let i = 0;
+
+        const typingInterval = setInterval(() => {
+            if (i < text.length) {
+                inputField.innerHTML += text.charAt(i);
+                i++;
+            } else {
+                clearInterval(typingInterval);
+                sendBtn.classList.add('active');
+                
+                setTimeout(() => {
+                    sendBtn.classList.remove('active');
+                    inputField.innerHTML = '<span class="input-placeholder">Выберите вариант ответа...</span>';
+                    buttons.forEach(b => b.style.pointerEvents = 'auto');
+                    callback();
+                }, 400);
+            }
+        }, 40);
+    }
+
+    function chooseCh1(option) {
+        if (option === 'correct') {
+            goToScreen('screen-ch1-2');
+        } else if (option === 'own') {
+            goToScreen('screen-ch1-1-fail2');
+        } else {
+            goToScreen('screen-ch1-1-fail');
+        }
+    }
+
+    function chooseCh3(option) {
+        if (option === 'correct') {
+            goToScreen('screen-ch2');
+        } else if (option === 'wrong1') {
+            goToScreen('screen-ch1-3-fail1');
+        } else if (option === 'wrong2') {
+            const statusEl = document.getElementById('header-status');
+            statusEl.innerText = 'заблокировала вас';
+            statusEl.classList.add('status-blocked');
+            goToScreen('screen-ch1-3-fail2');
+        } else if (option === 'wrong3') {
+            goToScreen('screen-ch1-3-fail3');
+        }
+    }
+
+    function startDarknessScene() {
+        goToScreen('screen-darkness');
+        const thoughts = document.querySelectorAll('#screen-darkness .dark-thought');
+        const nextBtn = document.getElementById('dark-next-btn');
+        
+        thoughts.forEach(t => t.classList.remove('visible'));
+        if(nextBtn) nextBtn.style.display = 'none';
+
+        let delay = 300;
+        thoughts.forEach((thought, index) => {
+            setTimeout(() => {
+                thought.classList.add('visible');
+                if (index === thoughts.length - 1) {
+                    setTimeout(() => {
+                        if(nextBtn) nextBtn.style.display = 'block';
+                    }, 800);
+                }
+            }, delay);
+            delay += 1300;
+        });
+    }
+
+    function toggleCoupon(element) {
+        element.classList.toggle('unlocked');
+        const badge = element.querySelector('.coupon-badge');
+        if (element.classList.contains('unlocked')) {
+            badge.innerText = 'Активирован ✨';
+            spawnHearts(8);
+        } else {
+            badge.innerText = 'Нажми';
+        }
+    }
+
+    function spawnHearts(count) {
+        const container = document.getElementById('hearts-bg');
+        if(!container) return;
+        const emojis = ['❤️', '💖', '💕', '✨', '🌸'];
+
+        for (let i = 0; i < count; i++) {
+            const heart = document.createElement('span');
+            heart.className = 'floating-heart';
+            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.style.left = Math.random() * 90 + 5 + '%';
+            heart.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+            heart.style.fontSize = (16 + Math.random() * 12) + 'px';
+
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4500);
+        }
+    }
+</script>
+
+</body>
+</html>
